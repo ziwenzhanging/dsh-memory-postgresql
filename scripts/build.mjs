@@ -29,6 +29,8 @@ const shared = {
   logLevel: 'info',
   legalComments: 'none',
   minify: true,
+  // 保留中文原样：默认 ascii 会转义成 \uXXXX，产物更大且不利排障。
+  charset: 'utf8',
   define: {
     'process.env.NODE_ENV': '"production"',
     __PLUGIN_VERSION__: JSON.stringify(pkg.version),
@@ -46,7 +48,6 @@ const clientExternal = [
   'react-dom/client',
   'react/jsx-runtime',
   'react/jsx-dev-runtime',
-  'lucide-react',
 ]
 
 console.log('[build] host → lib/index.js')
