@@ -32,6 +32,9 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: ^3.18.4
         version: 3.19.0
+      pg:
+        specifier: ^8.23.1
+        version: 8.23.1
     devDependencies:
       '@deepseek-ai/cordis-plugin-loader':
         specifier: ^1.0.5
@@ -87,9 +90,6 @@ importers:
       lucide-react:
         specifier: 1.39.0
         version: 1.39.0(react@18.3.1)
-      pg:
-        specifier: ^8.23.1
-        version: 8.23.1
       react:
         specifier: 18.3.1
         version: 18.3.1

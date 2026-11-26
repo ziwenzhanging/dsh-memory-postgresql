@@ -35,7 +35,9 @@ const shared = {
   },
 }
 
-const hostExternal = ['@deepseek-ai/*', 'pg-native']
+// pg 作为运行时依赖交给宿主（profile 的 node_modules）解析：
+// 它内部有动态 require，打包进 ESM 产物会触发 "Dynamic require is not supported"。
+const hostExternal = ['@deepseek-ai/*', 'pg', 'pg-native']
 
 const clientExternal = [
   '@deepseek-ai/*',
