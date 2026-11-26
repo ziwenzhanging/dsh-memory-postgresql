@@ -1,0 +1,101 @@
+{
+  "name": "dsh-memory-postgresql",
+  "version": "0.5.0",
+  "description": "dsh 记忆插件（PostgreSQL 后端）：把跨会话记忆存进共享 PostgreSQL，多个 dsh 实例 / 多台电脑并发读写同一份记忆。基于 @zzerx/dsh-plugin-memory（MIT，作者 0x7A7A6572）。",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "memory",
+    "agent-memory",
+    "postgresql",
+    "shared-memory"
+  ],
+  "homepage": "https://github.com/ziwenzhanging/dsh-memory-postgresql#readme",
+  "bugs": {
+    "url": "https://github.com/ziwenzhanging/dsh-memory-postgresql/issues"
+  },
+  "license": "MIT",
+  "author": "0x7A7A (original @zzerx/dsh-plugin-memory); PostgreSQL backend by ziwenzhanging and contributors",
+  "contributors": [
+    "0x7A7A <zzerx@qq.com> (original author)",
+    "ziwenzhanging"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepublishOnly": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "push:npm": "npm publish --registry=https://registry.npmjs.org"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/cordis-plugin-loader": "^1.0.5",
+    "@deepseek-ai/dsh-brand": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-storage-domain": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.1-alpha.2 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis-plugin-loader": "^1.0.5",
+    "@deepseek-ai/dsh-api-gateway": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-store": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-cordis-client-runner": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-storage": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-typert-registry": "0.2.2-rc.5",
+    "@electric-sql/pglite": "^0.6.0",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "echarts": "5.6.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "1.39.0",
+    "pg": "^8.23.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.7.2",
+    "zod": "4.4.3"
+  }
+}

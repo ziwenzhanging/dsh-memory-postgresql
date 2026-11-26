@@ -1,0 +1,8 @@
+node_modules/
+lib/
+dist/
+.DS_Store
+*.log
+.work/
+coverage/
+.test-build/

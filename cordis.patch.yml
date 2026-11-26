@@ -1,0 +1,8 @@
+# dsh-memory-postgresql bundle patch: one insert over the base/web layers.
+# storageDomain / storage / tools / settings / systemPrompt come from the
+# dsh-base layer; this row only mounts the memory feature plugin.
+# 基于 @zzerx/dsh-plugin-memory（MIT，作者 0x7A7A）：设置命名空间沿用 zzerx-memory，
+# 因此原版已有的记忆设置不会丢。
+- insert:
+    - id: zzerx-memory
+      name: 'dsh-memory-postgresql'
