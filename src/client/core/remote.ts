@@ -126,7 +126,7 @@ export const memoryRemoteContribution: TypertRemoteContribution = {
     descriptor('models', []),
     descriptor('getConflicts', []),
     descriptor('dbStatus', []),
-    descriptor('testDatabase', [{ name: 'config', wire: 'config', source: 'json', codec: loose<MemoryDatabaseInput>('MemoryDatabaseInput') }]),
+    descriptor('testDatabase', [{ name: 'databaseInput', wire: 'databaseInput', source: 'json', codec: loose<MemoryDatabaseInput>('MemoryDatabaseInput') }]),
     descriptor('stats', []),
     descriptor('projects', []),
     descriptor('exportText', scopeTargetParams),

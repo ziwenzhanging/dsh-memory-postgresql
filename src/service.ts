@@ -466,10 +466,10 @@ export class MemoryService extends TypertRemoteService {
   }
 
   /** 用一组未保存的连接参数试连（面板「测试连接」用，不改变当前后端）。 */
-  async testDatabase(config: PostgresConfig): Promise<StoreHealth> {
+  async testDatabase(databaseInput: PostgresConfig): Promise<StoreHealth> {
     // 动态 import：本地后端模式下不把 pg 驱动拉进启动路径。
     const { PostgresStore } = await import('./store/postgres.ts')
-    return PostgresStore.probe(config)
+    return PostgresStore.probe(databaseInput)
   }
 
   private collect(): MemoryRecord[] {

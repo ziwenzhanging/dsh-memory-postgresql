@@ -28,7 +28,6 @@ const shared = {
   target: 'es2022',
   logLevel: 'info',
   legalComments: 'none',
-  minify: true,
   // 保留中文原样：默认 ascii 会转义成 \uXXXX，产物更大且不利排障。
   charset: 'utf8',
   define: {
@@ -51,6 +50,11 @@ const clientExternal = [
 ]
 
 console.log('[build] host → lib/index.js')
+// 注意：host 产物不能 minify。
+// Typert gateway 的 SRC 模式用 Function.prototype.toString() 解析方法参数名来生成
+// descriptor 的 wire 字段（见 dsh-api-gateway 的 methodParameterNames），压缩会把
+// setConfig(patch) 的参数名改成短名，导致客户端发 patch 时网关报
+// `args fields do not match the descriptor: unexpected "patch"`。
 await esbuild.build({
   ...shared,
   entryPoints: [join(root, 'src/index.ts')],
@@ -58,6 +62,7 @@ await esbuild.build({
   format: 'esm',
   platform: 'node',
   external: hostExternal,
+  minify: false,
   banner: {
     js: '// dsh-memory-postgresql — PostgreSQL-backed memory for DeepSeek Harness.\n'
       + '// Based on @zzerx/dsh-plugin-memory by 0x7A7A (MIT).',
@@ -74,6 +79,7 @@ const clientBuild = await esbuild.build({
   external: clientExternal,
   plugins: [cssModulesPlugin()],
   jsx: 'automatic',
+  minify: true,
 })
 const clientCode = clientBuild.outputFiles[0].text
 const wrapped = [
@@ -101,5 +107,9 @@ if (process.env.SKIP_TYPES !== '1') {
     console.warn('[build] tsc 失败：lib/types 不完整（不影响 lib/index.js 与 lib/client.js 运行）')
   }
 }
+
+// SRC 方法签名是 Typert 的线上契约：参数名被构建改掉，面板就会报
+// `args fields do not match the descriptor`。这里把它变成构建失败而不是线上故障。
+execFileSync(process.execPath, [join(root, 'scripts/check-src-signatures.mjs')], { cwd: root, stdio: 'inherit' })
 
 console.log('[build] done: lib/index.js + lib/client.js' + (process.env.SKIP_TYPES === '1' ? '' : ' + lib/types'))
