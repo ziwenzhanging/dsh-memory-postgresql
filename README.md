@@ -23,12 +23,26 @@
 
 ## 安装
 
+本包**尚未发布到 npm**，从本仓库安装：
+
+1. 克隆并构建：
+
+   ```bash
+   git clone https://github.com/ziwenzhanging/dsh-memory-postgresql.git
+   cd dsh-memory-postgresql
+   pnpm install
+   pnpm build
+   ```
+
+2. 在 dsh 里打开 **设置 → 插件 → 添加插件**，选择这个目录（也可以让 agent 用
+   `plugin_manager install_bundle`，target 传该目录的绝对路径）。
+3. 重载 dsh，在 **设置 → 记忆 → 记忆存储** 里配置后端。
+
+发布到 npm 之后就可以用：
+
 ```bash
 dsh plugin --profile <你的 profile 名> add dsh-memory-postgresql
 ```
-
-也可以本地安装：把本仓库克隆到任意目录后，在 profile 的 `cordis.patch.yml` 里加一行
-（本包的 [cordis.patch.yml](./cordis.patch.yml) 就是这条 insert）。
 
 ## 配置 PostgreSQL
 
